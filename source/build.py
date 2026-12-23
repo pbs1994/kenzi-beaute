@@ -21,18 +21,19 @@ PAGES = {
     "confidentialite": "politique-de-confidentialite",
     **{s["cle"]: s["slug"] for s in SOINS},
 }
-DIMENSIONS = {
-    "massage-detente": (1470, 1432), "maderotherapie": (1086, 1448), "drainage-lymphatique": (1200, 1200),
-    "epilation-orientale": (1600, 1176), "soin-visage": (1600, 1068), "kenzi": (800, 1200), "kobido": (1050, 699),
-    "beaute-du-regard": (1012, 675), "rehaussement-cils": (1012, 675), "maderotherapie-jambes": (1050, 1050),
-}
 sitemap = []
 
 
-def img(base, nom, alt="", cadre="50% 50%", prioritaire=False):
-    w, h = DIMENSIONS[nom]
+def img(base, nom, alt=""):
+    """Photo au format arche (3 x 4,1)."""
+    return f'<img src="{base}assets/img/{nom}.webp" width="1120" height="1531" alt="{alt}" loading="lazy">'
+
+
+def large(base, nom, alt="", prioritaire=False):
+    """Photo pleine largeur, avec un recadrage vertical dédié aux téléphones."""
     mode = 'fetchpriority="high"' if prioritaire else 'loading="lazy"'
-    return f'<img src="{base}assets/img/{nom}.webp" width="{w}" height="{h}" alt="{alt}" style="--cadre:{cadre}" {mode}>'
+    return (f'<picture><source media="(max-width:820px) and (orientation:portrait)" srcset="{base}assets/img/{nom}-mobile.webp">'
+            f'<img src="{base}assets/img/{nom}.webp" width="2400" height="1488" alt="{alt}" {mode}></picture>')
 
 
 def reserver(texte="Prendre rendez-vous", classe=""):
@@ -68,8 +69,8 @@ def horaires():
 def grille(base, soins):
     cartes = ""
     for s in soins:
-        nom, cadre, alt = s["image"]
-        cartes += (f'<a class="soin" href="{base}{s["slug"]}/"><div class="vue">{img(base, nom, "", cadre)}</div>'
+        nom, _ = s["image"]
+        cartes += (f'<a class="soin" href="{base}{s["slug"]}/"><div class="vue">{img(base, nom)}</div>'
                    f'<h3>{s["nom"]}</h3><p>{s["court"]}</p><p class="prix">{s["des"]}</p></a>')
     return f'<div class="soins">{cartes}</div>'
 
@@ -177,7 +178,7 @@ def page(cle, titre, desc, contenu, hero=True, index=True, extra=""):
 
 def hero(base, image, etiquette, h1, texte, boutons, classe="page"):
     et = f'<span class="etiquette">{etiquette}</span>' if etiquette else ""
-    return f"""<section class="hero {classe}">{img(base, image[0], "", image[1], True)}
+    return f"""<section class="hero {classe}">{large(base, image, prioritaire=True)}
 <div class="hero-in">{et}<h1>{h1}</h1><p>{texte}</p><div class="boutons">{boutons}</div></div></section>"""
 
 
@@ -188,7 +189,7 @@ def accueil(b):
     liens = {s["cle"]: f"{b}{s['slug']}/" for s in SOINS}
     questions = [(q, re.sub(r"\{(\w+)\}", lambda m: liens[m[1]], r)) for q, r in FAQ_ACCUEIL]
     return f"""
-{hero(b, ("massage-detente", "50% 42%"), "Institut de beauté à Hœnheim, près de Strasbourg", "Un univers dédié<br>à votre bien-être",
+{hero(b, "hero-accueil", "Institut de beauté à Hœnheim, près de Strasbourg", "Un univers dédié<br>à votre bien-être",
       "Un écrin doux et intime pour s’accorder une pause et prendre soin de soi.",
       reserver(classe="clair") + '<a class="bouton contour" href="#soins">Découvrir les soins</a>', "")}
 <a class="bandeau" href="{b}{PAGES['cadeau']}/"><span>{phrase}</span><span aria-hidden="true">{phrase}</span><span aria-hidden="true">{phrase}</span></a>
@@ -203,11 +204,12 @@ def accueil(b):
 <p class="accroche">Un institut cocooning dédié à la beauté et au bien-être, à Hœnheim.</p>
 <p>Dans un univers doux, intime et chaleureux, chaque soin est pensé comme une véritable parenthèse pour prendre soin de soi et se reconnecter à son bien-être.</p>
 <p>Entre les mains expertes de Kenzi, découvrez une approche holistique et sur mesure. Chaque prestation est réalisée avec attention, dans le respect de vos besoins et de votre rythme.</p>
+<figure class="portrait"><img src="{b}assets/img/kenzi.webp" width="400" height="547" alt="Portrait de Kenzi" loading="lazy"><figcaption>Kenzi<span>Plus de 10 ans de savoir-faire</span></figcaption></figure>
 {reserver(classe="clair")}</div>
-{arche(img(b, "kenzi", "Kenzi dans son institut à Hœnheim", "50% 40%"))}
+{arche(img(b, "institut", "La cabine de soin de l’institut Kenzi Beauté"))}
 </div></section>
 
-<figure class="panorama">{img(b, "maderotherapie", "Outils en bois de madérothérapie et flacons d’huile", "50% 66%")}</figure>
+<figure class="panorama">{large(b, "nenuphar", "Fleur de nénuphar au coucher du soleil")}</figure>
 
 <section class="section"><div class="in">
 <div class="tete"><h2>Offrez-vous un moment de glow et de détente</h2></div>
@@ -258,12 +260,12 @@ def soin(s):
             liste = f'<section class="section" style="padding-top:0"><div class="in faq"><h2>{s["liste_titre"]}</h2><ul class="liste">{lignes}</ul></div></section>'
         i = SOINS.index(s)
         autres = [SOINS[(i + k) % len(SOINS)] for k in (1, 2, 3)]
-        nom, cadre, alt = s["image"]
+        nom, alt = s["image"]
         return f"""
 {hero(b, s["hero"], "", s["nom"], s["chapo"], reserver(classe="clair") + '<a class="bouton contour" href="#tarifs">Voir les tarifs</a>')}
 <section class="section"><div class="in duo">
 <div class="texte"><h2>{s["h2"]}</h2>{"".join(f"<p>{p}</p>" for p in s["texte"])}<p class="accroche">{s["accroche"]}</p></div>
-{arche(img(b, nom, alt, cadre))}
+{arche(img(b, nom, alt))}
 </div></section>
 {liste}
 <section class="section fonce"><div class="in"><div class="tete"><h2>{s["bienfaits_titre"]}</h2></div>{bienfaits}</div></section>
@@ -290,7 +292,7 @@ def page_tarifs(b):
         lien = f'<a href="{b}{slug}/">En savoir plus sur ce soin</a>' if slug else ""
         groupes += f'<div class="groupe" id="{c}"><div class="texte"><h2>{n}</h2><p>{court}</p>{lien}</div><div>{tarifs(c)}</div></div>'
     return f"""
-{hero(b, ("maderotherapie", "50% 62%"), "", "Tarifs et réservation", "Vivez l’expérience du sur-mesure. Choisissez votre soin, puis votre créneau en ligne.",
+{hero(b, "hero-tarifs", "", "Tarifs et réservation", "Vivez l’expérience du sur-mesure. Choisissez votre soin, puis votre créneau en ligne.",
       reserver("Réserver en ligne", "clair") + '<a class="bouton contour" href="tel:+33627281478">06 27 28 14 78</a>')}
 <section class="section"><div class="in"><nav class="sommaire" aria-label="Catégories de soins">{sommaire}</nav>{groupes}</div></section>
 {appel(b, "Un soin vous fait envie ?")}"""
@@ -304,7 +306,7 @@ page("tarifs", "Tarifs et réservation, institut de beauté Hœnheim | Kenzi Bea
 def cadeau(b):
     acheter = f'<a class="bouton %s" href="{OFFRIR}" {EXT}>Personnaliser ma carte cadeau</a>'
     return f"""
-{hero(b, ("soin-visage", "40% 60%"), "", "La carte cadeau", "Une attention délicate pour offrir une parenthèse de bien-être, en toute occasion.", acheter % "clair")}
+{hero(b, "hero-cadeau", "", "La carte cadeau", "Une attention délicate pour offrir une parenthèse de bien-être, en toute occasion.", acheter % "clair")}
 <section class="section"><div class="in duo">
 <div class="texte"><h2>Bien plus qu’un massage</h2><p>C’est un véritable voyage sensoriel, un moment de bien-être et de reconnexion avec soi-même.</p>
 <p>Choisissez le montant ou le soin, puis réglez en ligne en toute sécurité. La carte est envoyée par e-mail : elle s’imprime ou s’offre directement.</p>
@@ -326,7 +328,7 @@ page("cadeau", "Carte cadeau institut de beauté à Hœnheim | Kenzi Beauté",
 def contact(b):
     options = "".join(f"<option>{s['nom']}</option>" for s in SOINS)
     return f"""
-{hero(b, ("drainage-lymphatique", "50% 62%"), "", "Contact", "Pour réserver un soin, prenez rendez-vous en ligne ou par téléphone.",
+{hero(b, "hero-contact", "", "Contact", "Pour réserver un soin, prenez rendez-vous en ligne ou par téléphone.",
       reserver(classe="clair") + '<a class="bouton contour" href="tel:+33627281478">06 27 28 14 78</a>')}
 <section class="section"><div class="in duo" style="align-items:start">
 <div class="texte"><h2>Écrire à l’institut</h2><p>Précisez la prestation souhaitée. Votre message s’ouvre dans WhatsApp ou dans votre messagerie, prêt à être envoyé.</p>

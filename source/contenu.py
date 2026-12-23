@@ -110,7 +110,7 @@ SOINS = [
         titre="Kobido à Hœnheim, massage facial japonais | Kenzi Beauté",
         desc="Massage Kobido à Hœnheim, près de Strasbourg : un massage facial japonais aux gestes liftants pour l’éclat du teint, la détente des traits et l’ovale du visage.",
         court="Le massage facial japonais aux gestes liftants.", des="80 € les 60 min",
-        hero=("soin-visage", "40% 60%"), image=("kobido", "62% 50%", "Massage du visage et du décolleté"),
+        hero="hero-visage", image=("soin-visage", "Massage du visage et du cou"),
         chapo="Un massage facial japonais d’exception, aux gestes liftants et personnalisés.",
         h2="Une gestuelle rythmée et précise",
         texte=[
@@ -132,7 +132,7 @@ SOINS = [
         titre="Drainage lymphatique brésilien à Hœnheim | Kenzi Beauté",
         desc="Drainage lymphatique brésilien à Hœnheim chez Kenzi Beauté : un massage doux, lent et rythmé pour retrouver une agréable sensation de légèreté.",
         court="La méthode brésilienne, douce, lente et rythmée.", des="Dès 70 €",
-        hero=("drainage-lymphatique", "50% 62%"), image=("drainage-lymphatique", "46% 50%", "Drainage lymphatique des jambes"),
+        hero="hero-drainage", image=("drainage", "Drainage lymphatique du mollet"),
         chapo="Un moment de légèreté et de bien-être.",
         h2="Des mouvements précis, lents et rythmés",
         texte=[
@@ -151,7 +151,7 @@ SOINS = [
         titre="Madérothérapie à Hœnheim | Kenzi Beauté",
         desc="Madérothérapie à Hœnheim chez Kenzi Beauté : un massage aux outils en bois, inspiré du savoir-faire colombien, pour prendre soin de la silhouette.",
         court="Le massage colombien aux outils en bois.", des="Dès 39 €",
-        hero=("maderotherapie", "50% 62%"), image=("maderotherapie-jambes", "50% 50%", "Rouleau en bois de madérothérapie sur les jambes"),
+        hero="hero-madero", image=("maderotherapie", "Outils de madérothérapie de l’institut"),
         chapo="Un soin tonique et enveloppant, aux outils en bois.",
         h2="Un savoir-faire venu de Colombie",
         texte=[
@@ -170,7 +170,7 @@ SOINS = [
         titre="Rehaussement de cils à Hœnheim | Kenzi Beauté",
         desc="Rehaussement de cils classique et YUMI™ Lashes à Hœnheim chez Kenzi Beauté. Un effet lifté naturel, sans extensions, pendant 6 à 8 semaines.",
         court="Rehaussement de cils, teinture et sourcils.", des="Dès 12 €",
-        hero=("beaute-du-regard", "50% 55%"), image=("rehaussement-cils", "42% 50%", "Cils rehaussés et sourcils structurés"),
+        hero="hero-regard", image=("regard", "Travail de précision sur la ligne du sourcil"),
         chapo="Sublimez votre regard, naturellement et sans extensions.",
         h2="Le rehaussement de cils",
         texte=[
@@ -197,7 +197,7 @@ SOINS = [
         titre="Épilation orientale au sucre à Hœnheim | Kenzi Beauté",
         desc="Épilation orientale au sucre à Hœnheim, près de Strasbourg : une cire 100 % naturelle à base de sucre, d’eau et de citron. Prenez rendez-vous.",
         court="Le sugaring : sucre, eau et citron.", des="Dès 10 €",
-        hero=("epilation-orientale", "50% 45%"), image=("epilation-orientale", "36% 50%", "Épilation à la cire orientale au sucre"),
+        hero="hero-epilation", image=("epilation", "Épilation de l’aisselle à la cire"),
         chapo="L’épilation au sucre, ou sugaring : un geste traditionnel, un savoir-faire maîtrisé.",
         h2="La spécialité de l’institut",
         texte=[
@@ -219,7 +219,7 @@ SOINS = [
         titre="Massage détente à Hœnheim | Kenzi Beauté",
         desc="Massage détente sur mesure à Hœnheim chez Kenzi Beauté : 30, 60 ou 90 minutes de gestes enveloppants sur table chauffante, près de Strasbourg.",
         court="Un modelage sur mesure, sur table chauffante.", des="Dès 35 €",
-        hero=("massage-detente", "50% 42%"), image=("massage-detente", "38% 50%", "Massage du dos dans une lumière tamisée"),
+        hero="hero-massage", image=("massage", "Massage du dos"),
         chapo="Un modelage de la pointe des pieds au sommet du crâne, sur table chauffante.",
         h2="Suédois, californien, sportif",
         texte=[
