@@ -1,0 +1,34 @@
+# Hébergement Apache (OVH mutualisé, o2switch...)
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^(www\.)?kenzibeaute\.com$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://www.kenzibeaute.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^kenzibeaute\.com$ [NC]
+RewriteRule ^ https://www.kenzibeaute.com%{REQUEST_URI} [R=301,L]
+
+# Anciennes adresses WordPress
+RewriteRule ^epilation-orientale/?$ /epilation-orientale-a-hoenheim-kenzi-beaute/ [R=301,L]
+RewriteRule ^cgv/?$ /conditions-generales-de-vente/ [R=301,L]
+RewriteRule ^(produit|categorie-produit|etiquette-produit)(/.*)?$ /carte-cadeau-institut-de-beaute-hoenheim/ [R=301,L]
+RewriteRule ^(mon-compte|panier|commander|boutique)(/.*)?$ /reservation-institut-de-beaute-hoenheim/ [R=301,L]
+RewriteRule ^(104-2|feed|comments/feed)/?$ / [R=301,L]
+RewriteRule ^(page-sitemap|sitemap_index|wp-sitemap)\.xml$ /sitemap.xml [R=301,L]
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/css "access plus 1 day"
+ExpiresByType application/javascript "access plus 1 day"
+</IfModule>
